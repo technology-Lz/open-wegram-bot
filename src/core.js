@@ -106,7 +106,10 @@ export async function handleWebhook(request, ownerUid, botToken, secretToken) {
         }
 
         if ("/start" === message.text) {
-            return new Response('OK');
+            await postToTelegramApi(botToken, 'sendMessage', {
+                chat_id: message.chat.id,
+                text: '您好！歡迎來到【樂資 LZ 平台】🏠\n讓加密貨幣輕鬆參與不動產。\n請問您想了解什麼服務？歡迎留言，我們將由專人為您解說，謝謝！' // ← 請將這裡換成您要的歡迎詞
+            });
         }
 
         const sender = message.chat;
